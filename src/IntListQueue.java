@@ -1,37 +1,33 @@
-public class IntListQueue implements IntQueue{
-    private IntList queue;
+public class IntListQueue implements IntQueue {
+    private IntList list;
 
-    IntListQueue(){
-        queue = new IntList();
+    public IntListQueue() {
+        list = new IntList();
     }
 
     @Override
     public void enqueue(int x) {
-
+        list.addLast(x);
     }
 
     @Override
     public int dequeue() {
-        return 0;
+        if (empty()) {
+            throw new IllegalStateException("Queue is empty");
+        }
+        return list.removeFirst();
     }
 
     @Override
     public int peek() {
-        return 0;
+        if (empty()) {
+            throw new IllegalStateException("Queue is empty");
+        }
+        return list.get(0);
     }
 
     @Override
     public boolean empty() {
-        return false;
-    }
-
-    @Override
-    public String toString() {
-        return queue.toString();
-    }
-
-    static void main() {
-        IntListQueue q = new IntListQueue();
-        System.out.println(q);
+        return list.isEmpty();
     }
 }
