@@ -1,77 +1,114 @@
 public class IntDeque {
     private int size;
     private int[] array;
+    private int front;
 
-    // extra fields may be added, like front, rear etc. if needed
-
-    // no-argument constructor
-    public IntDeque(){
+    public IntDeque() {
         size = 0;
         array = new int[1];
-        // needs to be completed
-        // your code here
+        front = 0;
     }
 
-    // custom constructor
-    public IntDeque(int capacity){
+    public IntDeque(int capacity) {
+        if (capacity < 1) {
+            throw new IllegalArgumentException("Capacity must be at least 1");
+        }
         size = 0;
         array = new int[capacity];
-        // needs to be completed
-        // your code here
+        front = 0;
     }
 
-    // adds x at the beginning
-    public void addFirst(int x){
-        // your code here
+    private void ensureCapacity(int minCapacity) {
+        if (minCapacity <= array.length) {
+            return;
+        }
+        int newCapacity = array.length * 2;
+        if (newCapacity < minCapacity) {
+            newCapacity = minCapacity;
+        }
+        int[] buffer = new int[newCapacity];
+        for (int i = 0; i < size; i++) {
+            buffer[i] = array[(front + i) % array.length];
+        }
+        array = buffer;
+        front = 0;
     }
 
-    // returns the first element
-    public int peekFirst(){
-        // your code here
-        return 0;
+    public void addFirst(int x) {
+        ensureCapacity(size + 1);
+        front = (front - 1 + array.length) % array.length;
+        array[front] = x;
+        size++;
     }
 
-    // removes and returns the first element
-    public int removeFirst(){
-        // your code here
-        return 0;
+    public int peekFirst() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Deque is empty");
+        }
+        return array[front];
     }
 
-    // adds x at the end
-    public void addLast(int x){
-        // your code here
+    public int removeFirst() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Deque is empty");
+        }
+        int removed = array[front];
+        front = (front + 1) % array.length;
+        size--;
+        return removed;
     }
 
-    // returns the last element
-    public int peekLast(){
-        return 0;
+    public void addLast(int x) {
+        ensureCapacity(size + 1);
+        int rear = (front + size) % array.length;
+        array[rear] = x;
+        size++;
     }
 
-    // removes and returns the last element
-    public int removeLast(){
-        // your code here
-        return 0;
+    public int peekLast() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Deque is empty");
+        }
+        int rear = (front + size - 1) % array.length;
+        return array[rear];
     }
 
-    public boolean isEmpty(){
-        return size==0;
+    public int removeLast() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Deque is empty");
+        }
+        int rear = (front + size - 1) % array.length;
+        int removed = array[rear];
+        size--;
+        return removed;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
     }
 
     public int getSize() {
         return size;
     }
 
-    // returns a copy of the deque as an array
-    // so that the first element is at position 0
-    // and the last element is at position size-1
-    public int[] toArray(){
-        return null;
+    public int[] toArray() {
+        int[] result = new int[size];
+        for (int i = 0; i < size; i++) {
+            result[i] = array[(front + i) % array.length];
+        }
+        return result;
     }
 
     @Override
     public String toString() {
-        // should print logical view of the deque from the first element to the last
-        // e.g. [5, 3, 6, 7], 5 is the first element, and 7 is the last
-        return array.toString();
+        StringBuilder s = new StringBuilder("[");
+        for (int i = 0; i < size - 1; i++) {
+            s.append(array[(front + i) % array.length]).append(", ");
+        }
+        if (size > 0) {
+            s.append(array[(front + size - 1) % array.length]);
+        }
+        s.append("]");
+        return s.toString();
     }
 }
